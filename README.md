@@ -1,110 +1,54 @@
 # Gatekeeper Hamster
 
-```
-                ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡴⠒⠒⠒⠒⠒⠒⠒⠦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⣶⣶⡄⠀⠀⠀⠀⠀⠀⠈⢻⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⡋⣄⣀⠸⣿⣀⠀⠀⠀⠀⢠⣴⠟⠋⠻⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⣿⣿⣿⣿⣷⠈⠁⠀⠀⠀⠀⠈⠁⣠⣾⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣯⣿⣿⣷⣿⣹⠏⠀⠀⠀⠀⠀⠀⠀⠘⠋⢻⣿⣿⣿⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡤⠞⠋⢸⣿⣿⣿⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⡿⡇⠘⢷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⠉⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⢷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢳⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠚⡟⣇⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣵⣀⣀⣀⣯⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢷⡷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠁⠀⠀⠸⠶⠀⠀⠀⠀⠀⠀⠀⠈⠉⠁⠾⠿⡹⠋⠻⠿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠞⢳⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⠀⠀⣠⣾⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠁⠀⠀⠻⡄⠀⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⠀⡀⣠⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣶⢖⠪⠭⢿⣦⣤⠿⠟⣛⠶⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣦⠀⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⠀⢀⡼⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡀⠀⠈⠟⠲⠶⠶⣦⣶⣦⣬⣁⣭⣶⠿⢿⣯⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣆⠀⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⢠⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⢦⡀⠀⠒⢷⣶⣄⣌⣑⣻⣟⠉⢡⣴⠟⠁⠀⠀⢀⣤⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⡇⠀⠀⠀⠀⠀
-              ⠀⠀⠀⠀⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣦⠀⠀⠈⠉⠉⠛⠛⠛⠛⠛⠁⠀⠀⠀⢠⡞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣄⠀⠀⠀⠀
-              ⠀⠀⠀⣼⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡞⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣦⠀⠀⠀
-              ⠀⠀⣸⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡾⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⡆⠀⠀
-              ⠀⠠⡟⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠳⠤⢤⣀⣀⣠⠤⠤⠤⠴⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢷⡀⠀
-              ⠀⢸⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣧⠀
-              ⠀⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣠
-              ⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡀⠰⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⡛⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿
-              ⠆⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⢷⣾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸
-                                 
+O porteiro das portas da sua máquina. Você diz quais portas deveriam estar abertas, e ele mostra as que não deveriam: **quem** abriu, **quando** e **como**.
 
-   _____       _       _                               _    _                     _            
-  / ____|     | |     | |                             | |  | |                   | |           
- | |  __  __ _| |_ ___| | _____  ___ _ __   ___ _ __  | |__| | __ _ _ __ ___  ___| |_ ___ _ __ 
- | | |_ |/ _` | __/ _ \ |/ / _ \/ _ \ '_ \ / _ \ '__| |  __  |/ _` | '_ ` _ \/ __| __/ _ \ '__|
- | |__| | (_| | ||  __/   <  __/  __/ |_) |  __/ |    | |  | | (_| | | | | | \__ \ ||  __/ |   
-  \_____|\__,_|\__\___|_|\_\___|\___| .__/ \___|_|    |_|  |_|\__,_|_| |_| |_|___/\__\___|_|   
-                                    | |                                                        
-                                    |_|                                                                                                            
-  
+É a nova versão, em Go. A primeira, em Python, está no branch [`python`](https://github.com/MarceloAntonio/GatekeeperHamster/tree/python).
+
+## Instalar
+
+Precisa de Linux, Go 1.26 ou mais novo e do comando `ss` (pacote `iproute2`).
+
+```sh
+go build -trimpath -ldflags="-s -w" -o gatekeeper-hamster .
+sudo install -m755 gatekeeper-hamster /usr/local/bin/
 ```
 
+## Usar
 
-A simple and fast port scanner, written in Python.
+| Comando | O que faz |
+| --- | --- |
+| `gatekeeper-hamster` | pergunta quais portas deveriam estar abertas e investiga o resto |
+| `gatekeeper-hamster -p 22 80 443` | o mesmo, sem perguntar |
+| `gatekeeper-hamster -p 22 -r` | só lista as portas fora da lista |
+| `gatekeeper-hamster -w 22 5432` | olha só essas portas e diz quem abriu, quando e como |
 
-This project uses `threading` to check multiple ports concurrently, `argparse` for a friendly command-line interface, and `colorama` for a readable and colorful output.
+As formas longas são `--ports`, `--resume` e `--who`.
 
-## Features
+Rode sem sudo. Se houver portas de outros usuários ou do sistema, ele pergunta se pode usar o sudo, e só o comando `ss` roda como root. Se você recusar, o que faltar aparece como "sem permissão".
 
-  * Checks if the host is online (ping) before scanning.
-  * Concurrent port scanning for better speed.
-  * Easy-to-use Command Line Interface (CLI).
-  * Pre-defined port groups (web, network, database, etc.).
-  * Colorful output to differentiate between open and closed ports.
+Em scripts e no cron ele não pergunta, não anima e não usa cor. O código de saída é `0` quando está tudo certo, `1` quando há porta fora da lista e `2` quando deu erro.
 
-## Installation
+## O que cada coluna quer dizer
 
-1.  Clone this repository (or download the files):
+- **Quem:** o usuário e o programa que seguram a porta, ou o container do Docker. "celo (como root)" é um programa de root iniciado na sessão do celo.
+- **Quando:** a hora em que o programa ou o container começou. O Linux não guarda a hora exata em que a porta abriu; ela abriu nesse momento ou depois.
+- **Como:** o container, o serviço do systemd ou o comando. Se alguém liberou a porta com `sudo ufw`, `firewall-cmd`, `iptables` ou `nft`, e isso ainda estiver no journal, aparece quem foi e o comando.
 
-    ```bash
-    git clone https://github.com/MarceloAntonio/GatekeeperHamster
-    cd GatekeeperHamster
-    ```
+## Limites
 
-2.  Install the dependencies:
+- Só vê portas TCP, não UDP.
+- Portas que só a própria máquina acessa (127.0.0.1) são ignoradas, menos com `-w`.
+- "Aberta" quer dizer que há um programa esperando conexões. Um firewall ainda pode bloquear quem vem de fora.
+- O nome do programa e o comando são escolhidos por quem abriu a porta. Eles aparecem entre aspas, mas podem mentir.
+- A linha "segundo o journal, liberada no firewall" é uma pista, não uma prova: um usuário local pode forjar uma em nome dele mesmo.
+- Com Docker sem root (rootless), a porta aparece também com o programa que a segura, não só com o container.
+- No histórico do firewall, só reconhece portas soltas: intervalos (`20:25`) e nomes (`ufw allow ssh`) ficam de fora.
 
-    ```bash
-    pip install -r requirements.txt
-    ```
+## Desenvolver
 
-## How to Use
-
-The main script is `main.py`. You must provide a target (URL or IP) and at least one scan option.
-
-### View Help
-
-To see all available options, use `-h` or `--help`:
-
-```bash
-python main.py -h
+```sh
+go test ./...
+python ferramentas/arte.py PASTA_DAS_IMAGENS arte previa.png   # refaz os hamsters das reações
 ```
 
-### Usage Examples
-
-**Required Argument:** `URL` (The target's IP or domain)
-
-**Scan Options:**
-
-  * **`--open` or `-o`**: print just open doors. OBS: do you need put other scan option to this functions works.
-    ```bash
-    python main.py example.com --all -o
-    ```
-
-  * **`--all` or `-a`**: Scan all ports from the main list.
-    ```bash
-    python main.py example.com --all
-    ```
-  * **`--web` or `-w`**: Scan only common web application ports (80, 443, 8080, etc.).
-    ```bash
-    python main.py example.com --web
-    ```
-  * **`--network` or `-n`**: Scan network service ports (DNS, SSH, FTP, etc.).
-    ```bash
-    python main.py 192.168.0.1 --network
-    ```
-  * **`--db` or `-d`**: Scan common database ports (MySQL, PostgreSQL, etc.).
-    ```bash
-    python main.py 192.168.0.1 --db
-    ```
-  * **Other options:**
-      * **`--file` or `-f`**: File sharing ports (SMB/CIFS).
-      * **`--ftp` or `-p`**: FTP/FTPS ports.
-      * **`--remote` or `-r`**: Remote access ports (RDP, VNC).
+O hamster da abertura (`arte/abertura-*.txt`) e o letreiro (`arte/logo.txt`) vieram do `LogoAscii.py` da versão em Python.
