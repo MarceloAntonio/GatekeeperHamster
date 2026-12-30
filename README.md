@@ -39,7 +39,7 @@ Em scripts e no cron ele não pergunta, não anima e não usa cor. O código de 
 - Só vê portas TCP, não UDP.
 - Portas que só a própria máquina acessa (127.0.0.1) são ignoradas, menos com `-w`.
 - "Aberta" quer dizer que há um programa esperando conexões. Um firewall ainda pode bloquear quem vem de fora.
-- O nome do programa e o comando são escolhidos por quem abriu a porta. Eles aparecem entre aspas, mas podem mentir.
+- O nome do programa e o comando são escolhidos por quem abriu a porta. Eles aparecem entre aspas, mas podem mentir. Emojis, ideogramas e caracteres invisíveis viram `?`, para não desalinhar a tabela.
 - A linha "segundo o journal, liberada no firewall" é uma pista, não uma prova: um usuário local pode forjar uma em nome dele mesmo.
 - Com Docker sem root (rootless), a porta aparece também com o programa que a segura, não só com o container.
 - No histórico do firewall, só reconhece portas soltas: intervalos (`20:25`) e nomes (`ufw allow ssh`) ficam de fora.

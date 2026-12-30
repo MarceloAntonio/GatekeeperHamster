@@ -230,12 +230,17 @@ func numeros(es []Escuta) []int {
 }
 
 // limpo tira caracteres de controle: nome de processo é texto que qualquer
-// programa escolhe, e poderia mandar comandos para o seu terminal.
+// programa escolhe, e poderia mandar comandos para o seu terminal. Também troca
+// por "?" o que é invisível, largo ou escrito da direita para a esquerda, que
+// desalinharia a tabela: depois do cirílico (U+052F), nada passa.
 func limpo(s string) string {
 	return strings.Map(func(r rune) rune {
-		if unicode.IsPrint(r) {
-			return r
+		switch {
+		case !unicode.IsPrint(r):
+			return ' '
+		case r > 0x52F || unicode.IsMark(r):
+			return '?'
 		}
-		return ' '
+		return r
 	}, s)
 }

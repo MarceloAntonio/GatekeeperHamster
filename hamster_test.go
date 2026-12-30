@@ -174,6 +174,15 @@ func TestLimpo(t *testing.T) {
 	if s := limpo("oi\x1b[2J\n\u202eção"); strings.ContainsAny(s, "\x1b\n\u202e") || !strings.HasSuffix(s, "ção") {
 		t.Fatalf("%q", s)
 	}
+	// Invisíveis, combinantes, largos, da direita para a esquerda e a borda da tabela.
+	for _, r := range "\u034f\u0301\u115f\u3164\uffa0\u2800\ufe0f\U000e0100漢🐹א│" {
+		if s := limpo(string(r)); s != "?" {
+			t.Errorf("%U virou %q", r, s)
+		}
+	}
+	if s := limpo("ação Ωж"); s != "ação Ωж" {
+		t.Errorf("estragou os acentos: %q", s)
+	}
 }
 
 func TestReacaoEArtes(t *testing.T) {
